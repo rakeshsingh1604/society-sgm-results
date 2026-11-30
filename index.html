@@ -5,106 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prisma SGM Vote result</title>
   <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-dark: #172554;
-      --accent: #f59e0b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --red: #dc2626;
-      --amber: #d97706;
-      --slate: #94a3b8;
-    }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-    .container { max-width: 1080px; margin: auto; }
-
-    .society-banner {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 26px 20px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.22);
-      border-bottom: 5px solid var(--accent);
-      margin-bottom: 20px;
-    }
-    .society-name { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.03em; color: #fde68a; text-transform: uppercase; }
-    .society-reg { margin: 8px 0 4px; font-size: 0.95rem; font-weight: 600; color: #ffffff; }
-    .society-address { margin: 0 auto; max-width: 760px; font-size: 0.9rem; color: #dbeafe; line-height: 1.45; }
-
-    .title-bar {
-      background: var(--card); padding: 18px 22px; border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex;
-      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
-    }
-    .title-bar h1 { margin: 0; font-size: 1.5rem; color: var(--primary); }
-    .sync-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .live-dot { display: inline-block; width: 9px; height: 9px; background: var(--green); border-radius: 50%; margin-right: 5px; }
-    .timestamp { font-size: 0.82rem; color: var(--muted); }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
-    .btn-outline.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); }
-    .kpi.green { border-left-color: var(--green); }
-    .kpi.red { border-left-color: var(--red); }
-    .kpi.amber { border-left-color: var(--amber); }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
-    .kpi-val { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
-
-    .card { background: var(--card); padding: 22px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .card-title { margin: 0; font-size: 1.15rem; color: var(--primary-dark); }
-
-    .chart-legend { display: flex; gap: 18px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; flex-wrap: wrap; }
-    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
-    .native-chart { display: flex; flex-direction: column; gap: 12px; }
-    .chart-row { display: grid; grid-template-columns: 115px 1fr 86px; align-items: center; gap: 12px; }
-    @media (max-width: 600px) { .chart-row { grid-template-columns: 90px 1fr 74px; gap: 8px; } }
-    .chart-label { font-weight: 700; font-size: 0.86rem; color: var(--primary-dark); cursor: help; }
-    .chart-track {
-      display: flex; height: 28px; background: #e2e8f0; border-radius: 7px;
-      overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
-    }
-    .chart-seg {
-      height: 100%; display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 0.76rem; font-weight: 700; transition: width 0.35s ease;
-      overflow: hidden; white-space: nowrap; cursor: pointer;
-    }
-    .chart-seg:hover { filter: brightness(1.08); }
-    .seg-app { background: var(--green); }
-    .seg-rej { background: var(--red); }
-    .seg-abs { background: var(--slate); }
-
-    .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .search-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; min-width: 240px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 13px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
-    tr:hover { background: #f8fafc; }
-    .mini-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: #e2e8f0; margin-top: 6px; max-width: 260px; }
-    .bar-app { background: var(--green); }
-    .bar-rej { background: var(--red); }
-    .bar-abs { background: var(--slate); }
-    .badge { padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; text-align: center; }
-    .Approved { background: #dcfce7; color: #166534; }
-    .Rejected { background: #fee2e2; color: #991b1b; }
-    .Deferred, .Pending { background: #fef3c7; color: #92400e; }
-
-    .legend-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-    .legend-item { padding: 12px 14px; background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 8px; font-size: 0.92rem; line-height: 1.45; }
-    .legend-item strong { color: var(--primary); }
-    #errorMsg { color: var(--red); font-weight: 600; display: none; padding: 12px; background: #fee2e2; border-radius: 8px; margin-bottom: 16px; }
+    :root { --primary:#1e3a8a; --dark:#172554; --accent:#f59e0b; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --green:#16a34a; --red:#dc2626; --amber:#d97706; --slate:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:16px; }
+    .container { max-width:1080px; margin:auto; }
+    .society-banner { background:linear-gradient(135deg,var(--dark) 0%,var(--primary) 100%); color:#fff; text-align:center; padding:26px 20px; border-radius:14px; box-shadow:0 6px 18px rgba(30,58,138,.22); border-bottom:5px solid var(--accent); margin-bottom:20px; }
+    .society-name { margin:0; font-size:1.45rem; font-weight:800; letter-spacing:.03em; color:#fde68a; text-transform:uppercase; }
+    .society-reg { margin:8px 0 4px; font-size:.95rem; font-weight:600; }
+    .society-address { margin:0 auto; max-width:760px; font-size:.9rem; color:#dbeafe; line-height:1.45; }
+    .title-bar { background:var(--card); padding:18px 22px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+    .title-bar h1 { margin:0; font-size:1.5rem; color:var(--primary); }
+    .sync-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .live-dot { display:inline-block; width:9px; height:9px; background:var(--green); border-radius:50%; margin-right:5px; }
+    .timestamp { font-size:.82rem; color:var(--muted); }
+    .btn { background:var(--primary); color:#fff; border:none; padding:8px 15px; border-radius:8px; cursor:pointer; font-weight:600; font-size:.85rem; }
+    .btn-outline { background:#fff; color:var(--text); border:1px solid var(--border); padding:7px 13px; border-radius:8px; cursor:pointer; font-size:.85rem; font-weight:500; }
+    .btn-outline.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:20px; }
+    .kpi { background:var(--card); padding:18px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); border-left:4px solid var(--primary); }
+    .kpi.green { border-left-color:var(--green); }
+    .kpi.red { border-left-color:var(--red); }
+    .kpi.amber { border-left-color:var(--amber); }
+    .kpi-label { font-size:.78rem; color:var(--muted); text-transform:uppercase; font-weight:700; }
+    .kpi-val { font-size:1.8rem; font-weight:800; margin-top:4px; }
+    .card { background:var(--card); padding:22px; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.05); margin-bottom:20px; }
+    .card-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .card-title { margin:0; font-size:1.15rem; color:var(--dark); }
+    .chart-legend { display:flex; gap:18px; font-size:.85rem; font-weight:600; margin-bottom:14px; flex-wrap:wrap; }
+    .legend-dot { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+    .native-chart { display:flex; flex-direction:column; gap:12px; }
+    .chart-row { display:grid; grid-template-columns:115px 1fr 86px; align-items:center; gap:12px; }
+    .chart-label { font-weight:700; font-size:.86rem; color:var(--dark); cursor:help; }
+    .chart-track { display:flex; height:28px; background:#e2e8f0; border-radius:7px; overflow:hidden; }
+    .chart-seg { height:100%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:.76rem; font-weight:700; transition:width .35s ease; overflow:hidden; }
+    .seg-app { background:var(--green); }
+    .seg-rej { background:var(--red); }
+    .seg-abs { background:var(--slate); }
+    .controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    .filter-group { display:flex; gap:6px; flex-wrap:wrap; }
+    .search-input { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:.9rem; min-width:240px; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { padding:13px 10px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#f8fafc; font-weight:700; color:var(--muted); font-size:.78rem; text-transform:uppercase; }
+    .mini-bar { display:flex; height:8px; border-radius:99px; overflow:hidden; background:#e2e8f0; margin-top:6px; max-width:260px; }
+    .bar-app { background:var(--green); }
+    .bar-rej { background:var(--red); }
+    .bar-abs { background:var(--slate); }
+    .badge { padding:4px 11px; border-radius:999px; font-weight:700; font-size:.78rem; display:inline-block; text-align:center; }
+    .Approved { background:#dcfce7; color:#166534; }
+    .Rejected { background:#fee2e2; color:#991b1b; }
+    .Deferred, .Pending { background:#fef3c7; color:#92400e; }
+    .legend-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    .legend-item { padding:12px 14px; background:#f8fafc; border-left:4px solid var(--primary); border-radius:8px; font-size:.92rem; line-height:1.45; }
+    .legend-item strong { color:var(--primary); }
+    #errorMsg { color:var(--red); font-weight:600; display:none; padding:12px; background:#fee2e2; border-radius:8px; margin-bottom:16px; }
   </style>
 </head>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 <body>
   <div class="container">
     <div class="society-banner">
@@ -124,22 +81,10 @@
     <div id="errorMsg"></div>
 
     <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Total Ballots Cast</div>
-        <div class="kpi-val" id="kpiTotal">0</div>
-      </div>
-      <div class="kpi green">
-        <div class="kpi-label">Approved</div>
-        <div class="kpi-val" id="kpiApproved" style="color: var(--green);">0</div>
-      </div>
-      <div class="kpi red">
-        <div class="kpi-label">Rejected</div>
-        <div class="kpi-val" id="kpiRejected" style="color: var(--red);">0</div>
-      </div>
-      <div class="kpi amber">
-        <div class="kpi-label">Deferred / Pending</div>
-        <div class="kpi-val" id="kpiDeferred" style="color: var(--amber);">0</div>
-      </div>
+      <div class="kpi"><div class="kpi-label">Total Ballots Cast</div><div class="kpi-val" id="kpiTotal">0</div></div>
+      <div class="kpi green"><div class="kpi-label">Approved</div><div class="kpi-val" id="kpiApproved" style="color:var(--green);">0</div></div>
+      <div class="kpi red"><div class="kpi-label">Rejected</div><div class="kpi-val" id="kpiRejected" style="color:var(--red);">0</div></div>
+      <div class="kpi amber"><div class="kpi-label">Deferred / Pending</div><div class="kpi-val" id="kpiDeferred" style="color:var(--amber);">0</div></div>
     </div>
 
     <div class="card">
@@ -168,7 +113,6 @@
         </div>
         <input type="text" class="search-input" id="searchBox" placeholder="Search resolution..." oninput="renderTable()" />
       </div>
-
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -187,7 +131,10 @@
     </div>
 
     <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Resolution Legend</h2>
-      </div>
+      <div class="card-header"><h2 class="card-title">Resolution Legend</h2></div>
       <ul class="legend-list">
+        <li class="legend-item"><strong>Resolution 1:-</strong> installation of motion sensor lights in every floor lobby</li>
+        <li class="legend-item"><strong>Resolution 2:-</strong> tenant move-in / move-out charges</li>
+        <li class="legend-item"><strong>Resolution 3:-</strong> collection of residents' personal information, such as their areas of expertise, so that residents can help the society and fellow residents in case of an emergency or need.</li>
+        <li class="legend-item"><strong>Resolution 4:-</strong> authority of the Committee to disapprove any vendor (e.g., milkman, internet service providers, etc.) who does not comply with society regulations or misbehaves with security personnel.</li>
+        <li class="legend-item"><strong>Resolution 5:</strong> penalty charges for damage to society property during shifting or personal work.</li>
