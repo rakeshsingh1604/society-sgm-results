@@ -1,3 +1,9 @@
+---
+
+### 2. Full `app.js` Code
+Open **`app.js`** on GitHub, select all (`Ctrl + A`), delete everything, paste this entire block, replace `PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE` on **Line 2** with your `.csv` link, and click **Commit changes**:
+
+```javascript
 // PASTE YOUR PUBLISHED GOOGLE SHEET CSV URL INSIDE THE SINGLE QUOTES BELOW:
 const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR6RnwydKR47J4M_ehmWA77vETXeD96pUl3r6Q7dyvKoIVbru5TDz8S75KMjQbXHiyo8YIuaxf3_gvy/pub?gid=1685911035&single=true&output=csv';
 
@@ -17,7 +23,6 @@ const FULL_RESOLUTIONS = [
 let parsedRows = [];
 let currentStatusFilter = 'ALL';
 let chartMode = 'pct';
-let chartInstance = null;
 
 function parseCSV(text) {
   const rows = [];
@@ -59,7 +64,7 @@ function loadData() {
   const cleanUrl = CSV_URL.trim();
 
   if (cleanUrl.indexOf('PASTE_YOUR') !== -1 || cleanUrl === '') {
-    showError('Setup Required: Open app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.');
+    showError('Setup Required: Edit app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.');
     return;
   }
 
@@ -74,9 +79,7 @@ function loadData() {
 
   fetch(fetchUrl)
     .then(function(res) {
-      if (!res.ok) {
-        throw new Error('HTTP ' + res.status + ' - Make sure "Results Summary" is Published to Web as CSV.');
-      }
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' - Make sure "Results Summary" is Published to Web as CSV.');
       return res.text();
     })
     .then(function(csvText) {
@@ -143,57 +146,25 @@ function switchChartMode(mode) {
 }
 
 function renderChart() {
-  const labels = parsedRows.map(function(r) { return 'Resolution ' + r.index; });
+  const container = document.getElementById('nativeChart');
+  container.innerHTML = '';
   const isPct = chartMode === 'pct';
 
-  const dataApprove = parsedRows.map(function(r) { return isPct ? r.approvePct : r.approve; });
-  const dataReject = parsedRows.map(function(r) { return isPct ? r.rejectPct : r.reject; });
-  const dataAbstain = parsedRows.map(function(r) { return isPct ? r.abstainPct : r.abstain; });
+  parsedRows.forEach(function(r) {
+    const appLabel = isPct ? (r.approvePct > 8 ? r.approvePct + '%' : '') : (r.approve > 0 ? r.approve : '');
+    const rejLabel = isPct ? (r.rejectPct > 8 ? r.rejectPct + '%' : '') : (r.reject > 0 ? r.reject : '');
+    const absLabel = isPct ? (r.abstainPct > 8 ? r.abstainPct + '%' : '') : (r.abstain > 0 ? r.abstain : '');
 
-  if (chartInstance) chartInstance.destroy();
-
-  chartInstance = new Chart(document.getElementById('voteChart'), {
-    type: 'bar',
-    data: {
-      labels: labels,
-      datasets: [
-        { label: 'Approve', data: dataApprove, backgroundColor: '#16a34a', borderRadius: 4 },
-        { label: 'Reject', data: dataReject, backgroundColor: '#dc2626', borderRadius: 4 },
-        { label: 'Abstain', data: dataAbstain, backgroundColor: '#94a3b8', borderRadius: 4 }
-      ]
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        tooltip: {
-          callbacks: {
-            title: function(items) {
-              if (!items || !items.length) return '';
-              const firstItem = items.at(0);
-              const row = parsedRows.at(firstItem.dataIndex);
-              return row ? row.fullText : '';
-            },
-            label: function(ctx) {
-              const r = parsedRows.at(ctx.dataIndex);
-              if (!r) return '';
-              if (ctx.dataset.label === 'Approve') return ' Approve: ' + r.approve + ' votes (' + r.approvePct + '%)';
-              if (ctx.dataset.label === 'Reject') return ' Reject: ' + r.reject + ' votes (' + r.rejectPct + '%)';
-              return ' Abstain: ' + r.abstain + ' votes (' + r.abstainPct + '%)';
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          stacked: true,
-          max: isPct ? 100 : undefined,
-          title: { display: true, text: isPct ? 'Percentage (%)' : 'Number of Votes' }
-        },
-        y: { stacked: true }
-      }
-    }
+    container.innerHTML +=
+      '<div class="chart-row" title="' + r.fullText.replace(/"/g, '&quot;') + '">' +
+        '<div class="chart-label">Resolution ' + r.index + '</div>' +
+        '<div class="chart-track">' +
+          '<div class="chart-seg seg-app" style="width:' + r.approvePct + '%" title="Approve: ' + r.approve + ' (' + r.approvePct + '%)">' + appLabel + '</div>' +
+          '<div class="chart-seg seg-rej" style="width:' + r.rejectPct + '%" title="Reject: ' + r.reject + ' (' + r.rejectPct + '%)">' + rejLabel + '</div>' +
+          '<div class="chart-seg seg-abs" style="width:' + r.abstainPct + '%" title="Abstain: ' + r.abstain + ' (' + r.abstainPct + '%)">' + absLabel + '</div>' +
+        '</div>' +
+        '<span class="badge ' + r.status + '">' + r.status + '</span>' +
+      '</div>';
   });
 }
 
