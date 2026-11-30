@@ -64,7 +64,7 @@ function loadData() {
   }
 
   if (cleanUrl.indexOf('/edit') !== -1) {
-    showError('Wrong Link Type: You pasted the Google Sheet edit link. Go to File > Share > Publish to web > select "Results Summary" and "Comma-separated values (.csv)", and paste that link into app.js.');
+    showError('Wrong Link Type: You pasted the edit link. Go to File > Share > Publish to web > select "Results Summary" and "Comma-separated values (.csv)", and paste that link into app.js.');
     return;
   }
 
@@ -81,27 +81,28 @@ function loadData() {
     })
     .then(function(csvText) {
       if (csvText.trim().indexOf('<!DOCTYPE html>') === 0 || csvText.trim().indexOf('<html') === 0) {
-        throw new Error('Google returned a login webpage instead of CSV data. Make sure you used File > Share > Publish to web > CSV.');
+        throw new Error('Google returned a login page instead of CSV data. Make sure you used File > Share > Publish to web > CSV.');
       }
 
       const raw = parseCSV(csvText).slice(1);
       parsedRows = raw
         .filter(function(cols) {
-          return cols && cols.length >= 9 && cols[0] && cols[0].trim() !== '';
+          return Array.isArray(cols) && cols.length >= 9 && String(cols.at(0) || '').trim() !== '';
         })
         .map(function(cols, idx) {
+          const [resName, app, rej, abs, tot, appP, rejP, absP, status] = cols;
           return {
             index: idx + 1,
-            name: cols[0],
-            fullText: FULL_RESOLUTIONS[idx] || cols[0],
-            approve: parseInt(cols[1], 10) || 0,
-            reject: parseInt(cols[2], 10) || 0,
-            abstain: parseInt(cols[3], 10) || 0,
-            total: parseInt(cols[4], 10) || 0,
-            approvePct: parseFloat(String(cols[5]).replace('%', '')) || 0,
-            rejectPct: parseFloat(String(cols[6]).replace('%', '')) || 0,
-            abstainPct: parseFloat(String(cols[7]).replace('%', '')) || 0,
-            status: (cols[8] || 'Pending').trim()
+            name: String(resName).trim(),
+            fullText: FULL_RESOLUTIONS.at(idx) || String(resName).trim(),
+            approve: parseInt(app, 10) || 0,
+            reject: parseInt(rej, 10) || 0,
+            abstain: parseInt(abs, 10) || 0,
+            total: parseInt(tot, 10) || 0,
+            approvePct: parseFloat(String(appP).replace('%', '')) || 0,
+            rejectPct: parseFloat(String(rejP).replace('%', '')) || 0,
+            abstainPct: parseFloat(String(absP).replace('%', '')) || 0,
+            status: String(status || 'Pending').trim()
           };
         });
 
@@ -170,11 +171,12 @@ function renderChart() {
           callbacks: {
             title: function(items) {
               if (!items || !items.length) return '';
-              const idx = items[0].dataIndex;
-              return parsedRows[idx] ? parsedRows[idx].fullText : '';
+              const firstItem = items.at(0);
+              const row = parsedRows.at(firstItem.dataIndex);
+              return row ? row.fullText : '';
             },
             label: function(ctx) {
-              const r = parsedRows[ctx.dataIndex];
+              const r = parsedRows.at(ctx.dataIndex);
               if (!r) return '';
               if (ctx.dataset.label === 'Approve') return ' Approve: ' + r.approve + ' votes (' + r.approvePct + '%)';
               if (ctx.dataset.label === 'Reject') return ' Reject: ' + r.reject + ' votes (' + r.rejectPct + '%)';
