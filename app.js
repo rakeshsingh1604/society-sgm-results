@@ -203,6 +203,11 @@ function renderTable() {
         '</tr>';
     });
 }
-
+// Automatically load immediately on page open & refresh every 15 seconds
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', loadData);
+} 
+else {
 loadData();
-setInterval(loadData, 60000);
+}
+setInterval(loadData, 15000);
