@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prisma SGM Vote result</title>
-  <script src="app.js"></script>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -62,7 +61,26 @@
     .card { background: var(--card); padding: 22px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .card-title { margin: 0; font-size: 1.15rem; color: var(--primary-dark); }
-    .chart-box { position: relative; height: 430px; width: 100%; }
+
+    .chart-legend { display: flex; gap: 18px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; flex-wrap: wrap; }
+    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    .native-chart { display: flex; flex-direction: column; gap: 12px; }
+    .chart-row { display: grid; grid-template-columns: 115px 1fr 86px; align-items: center; gap: 12px; }
+    @media (max-width: 600px) { .chart-row { grid-template-columns: 90px 1fr 74px; gap: 8px; } }
+    .chart-label { font-weight: 700; font-size: 0.86rem; color: var(--primary-dark); cursor: help; }
+    .chart-track {
+      display: flex; height: 28px; background: #e2e8f0; border-radius: 7px;
+      overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .chart-seg {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.76rem; font-weight: 700; transition: width 0.35s ease;
+      overflow: hidden; white-space: nowrap; cursor: pointer;
+    }
+    .chart-seg:hover { filter: brightness(1.08); }
+    .seg-app { background: var(--green); }
+    .seg-rej { background: var(--red); }
+    .seg-abs { background: var(--slate); }
 
     .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -75,7 +93,7 @@
     .bar-app { background: var(--green); }
     .bar-rej { background: var(--red); }
     .bar-abs { background: var(--slate); }
-    .badge { padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; }
+    .badge { padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; display: inline-block; text-align: center; }
     .Approved { background: #dcfce7; color: #166534; }
     .Rejected { background: #fee2e2; color: #991b1b; }
     .Deferred, .Pending { background: #fef3c7; color: #92400e; }
@@ -86,6 +104,7 @@
     #errorMsg { color: var(--red); font-weight: 600; display: none; padding: 12px; background: #fee2e2; border-radius: 8px; margin-bottom: 16px; }
   </style>
 </head>
+<script src="app.js"></script>
 <body>
   <div class="container">
     <div class="society-banner">
@@ -97,7 +116,7 @@
     <div class="title-bar">
       <h1>Prisma SGM Vote result</h1>
       <div class="sync-controls">
-        <span class="timestamp"><span class="live-dot"></span>Auto-syncs every 60s • <span id="lastUpdated">Loading...</span></span>
+        <span class="timestamp"><span class="live-dot"></span>Auto-syncs every 60s • <span id="lastUpdated">Starting...</span></span>
         <button class="btn" onclick="loadData()">Refresh Now</button>
       </div>
     </div>
@@ -131,9 +150,12 @@
           <button class="btn-outline" id="btnCount" onclick="switchChartMode('count')">Vote Counts</button>
         </div>
       </div>
-      <div class="chart-box">
-        <canvas id="voteChart"></canvas>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:var(--green);"></span>Approve</span>
+        <span><span class="legend-dot" style="background:var(--red);"></span>Reject</span>
+        <span><span class="legend-dot" style="background:var(--slate);"></span>Abstain</span>
       </div>
+      <div class="native-chart" id="nativeChart"></div>
     </div>
 
     <div class="card">
@@ -169,13 +191,3 @@
         <h2 class="card-title">Resolution Legend</h2>
       </div>
       <ul class="legend-list">
-        <li class="legend-item"><strong>Resolution 1:-</strong> installation of motion sensor lights in every floor lobby</li>
-        <li class="legend-item"><strong>Resolution 2:-</strong> tenant move-in / move-out charges</li>
-        <li class="legend-item"><strong>Resolution 3:-</strong> collection of residents' personal information, such as their areas of expertise, so that residents can help the society and fellow residents in case of an emergency or need.</li>
-        <li class="legend-item"><strong>Resolution 4:-</strong> authority of the Committee to disapprove any vendor (e.g., milkman, internet service providers, etc.) who does not comply with society regulations or misbehaves with security personnel.</li>
-        <li class="legend-item"><strong>Resolution 5:</strong> penalty charges for damage to society property during shifting or personal work.</li>
-        <li class="legend-item"><strong>Resolution 6:</strong> penalty for misuse of the refuge area, common stairs and fire exit stairs after two follow-ups/warnings.</li>
-        <li class="legend-item"><strong>Resolution 7:</strong> installation of gate automation and its expenses.</li>
-        <li class="legend-item"><strong>Resolution 8:</strong> non-occupancy charges.</li>
-        <li class="legend-item"><strong>Resolution 9:</strong> clarification on the authority, roles and responsibilities of the Committee, including in cases of physical violence or misbehavior.</li>
-        <li class="legend-item"><strong>Resolution 10:</strong> Penalty will be applied for parking by residents in Vendor parking besides reception.</li>
