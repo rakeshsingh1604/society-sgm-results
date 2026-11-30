@@ -94,11 +94,11 @@ function loadData() {
             fullText: FULL_RESOLUTIONS.at(idx) || String(resName).trim(),
             approve: parseInt(app, 10) || 0,
             reject: parseInt(rej, 10) || 0,
-            abstain: parseInt(abs, 10) || 0,
+            Deferred: parseInt(abs, 10) || 0,
             total: parseInt(tot, 10) || 0,
             approvePct: parseFloat(String(appP).replace('%', '')) || 0,
             rejectPct: parseFloat(String(rejP).replace('%', '')) || 0,
-            abstainPct: parseFloat(String(absP).replace('%', '')) || 0,
+            DeferredPct: parseFloat(String(absP).replace('%', '')) || 0,
             status: String(status || 'Pending').trim()
           };
         });
@@ -147,7 +147,7 @@ function renderChart() {
   parsedRows.forEach(function(r) {
     const appLabel = isPct ? (r.approvePct > 8 ? r.approvePct + '%' : '') : (r.approve > 0 ? r.approve : '');
     const rejLabel = isPct ? (r.rejectPct > 8 ? r.rejectPct + '%' : '') : (r.reject > 0 ? r.reject : '');
-    const absLabel = isPct ? (r.abstainPct > 8 ? r.abstainPct + '%' : '') : (r.abstain > 0 ? r.abstain : '');
+    const absLabel = isPct ? (r.DeferredPct > 8 ? r.DeferredPct + '%' : '') : (r.Deferred > 0 ? r.Deferred : '');
 
     container.innerHTML +=
       '<div class="chart-row" title="' + r.fullText.replace(/"/g, '&quot;') + '">' +
@@ -155,7 +155,7 @@ function renderChart() {
         '<div class="chart-track">' +
           '<div class="chart-seg seg-app" style="width:' + r.approvePct + '%" title="Approve: ' + r.approve + ' (' + r.approvePct + '%)">' + appLabel + '</div>' +
           '<div class="chart-seg seg-rej" style="width:' + r.rejectPct + '%" title="Reject: ' + r.reject + ' (' + r.rejectPct + '%)">' + rejLabel + '</div>' +
-          '<div class="chart-seg seg-abs" style="width:' + r.abstainPct + '%" title="Abstain: ' + r.abstain + ' (' + r.abstainPct + '%)">' + absLabel + '</div>' +
+          '<div class="chart-seg seg-abs" style="width:' + r.DeferredPct + '%" title="Deferred: ' + r.Deferred + ' (' + r.DeferredPct + '%)">' + absLabel + '</div>' +
         '</div>' +
         '<span class="badge ' + r.status + '">' + r.status + '</span>' +
       '</div>';
@@ -192,12 +192,12 @@ function renderTable() {
             '<div class="mini-bar">' +
               '<div class="bar-app" style="width:' + r.approvePct + '%"></div>' +
               '<div class="bar-rej" style="width:' + r.rejectPct + '%"></div>' +
-              '<div class="bar-abs" style="width:' + r.abstainPct + '%"></div>' +
+              '<div class="bar-abs" style="width:' + r.DeferredPct + '%"></div>' +
             '</div>' +
           '</td>' +
           '<td><strong>' + r.approve + '</strong> <span style="color:#64748b">(' + r.approvePct + '%)</span></td>' +
           '<td><strong>' + r.reject + '</strong> <span style="color:#64748b">(' + r.rejectPct + '%)</span></td>' +
-          '<td><strong>' + r.abstain + '</strong> <span style="color:#64748b">(' + r.abstainPct + '%)</span></td>' +
+          '<td><strong>' + r.Deferred + '</strong> <span style="color:#64748b">(' + r.DeferredPct + '%)</span></td>' +
           '<td><strong>' + r.total + '</strong></td>' +
           '<td><span class="badge ' + r.status + '">' + r.status + '</span></td>' +
         '</tr>';
