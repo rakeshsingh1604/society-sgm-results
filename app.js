@@ -1,9 +1,3 @@
----
-
-### 2. Full `app.js` Code
-Open **`app.js`** on GitHub, select all (`Ctrl + A`), delete everything, paste this entire block, replace `PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE` on **Line 2** with your `.csv` link, and click **Commit changes**:
-
-```javascript
 // PASTE YOUR PUBLISHED GOOGLE SHEET CSV URL INSIDE THE SINGLE QUOTES BELOW:
 const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR6RnwydKR47J4M_ehmWA77vETXeD96pUl3r6Q7dyvKoIVbru5TDz8S75KMjQbXHiyo8YIuaxf3_gvy/pub?gid=1685911035&single=true&output=csv';
 
@@ -64,12 +58,12 @@ function loadData() {
   const cleanUrl = CSV_URL.trim();
 
   if (cleanUrl.indexOf('PASTE_YOUR') !== -1 || cleanUrl === '') {
-    showError('Setup Required: Edit app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.');
+    showError('Setup Required: Open app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.');
     return;
   }
 
   if (cleanUrl.indexOf('/edit') !== -1) {
-    showError('Wrong Link Type: You pasted the edit link. Go to File > Share > Publish to web > select "Results Summary" and "Comma-separated values (.csv)", and paste that link into app.js.');
+    showError('Wrong Link Type: Go to File > Share > Publish to web > select "Results Summary" and "Comma-separated values (.csv)", and paste that link into app.js.');
     return;
   }
 
@@ -84,7 +78,7 @@ function loadData() {
     })
     .then(function(csvText) {
       if (csvText.trim().indexOf('<!DOCTYPE html>') === 0 || csvText.trim().indexOf('<html') === 0) {
-        throw new Error('Google returned a login page instead of CSV data. Make sure you used File > Share > Publish to web > CSV.');
+        throw new Error('Google returned a login page instead of CSV data. Use File > Share > Publish to web > CSV.');
       }
 
       const raw = parseCSV(csvText).slice(1);
@@ -110,7 +104,7 @@ function loadData() {
         });
 
       if (parsedRows.length === 0) {
-        throw new Error('Connected to CSV, but 0 resolution rows were found. Check that "Results Summary" has 9 columns (A to I) starting on Row 2.');
+        throw new Error('Connected to CSV, but 0 rows were found. Check that "Results Summary" has 9 columns (A to I) starting on Row 2.');
       }
 
       errBox.style.display = 'none';
