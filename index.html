@@ -24,7 +24,6 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
     .container { max-width: 1080px; margin: auto; }
 
-    /* Highlighted Centered Society Banner */
     .society-banner {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
@@ -35,94 +34,39 @@
       border-bottom: 5px solid var(--accent);
       margin-bottom: 20px;
     }
-    .society-name {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #fde68a;
-      text-transform: uppercase;
-    }
-    .society-reg {
-      margin: 8px 0 4px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-    .society-address {
-      margin: 0 auto;
-      max-width: 760px;
-      font-size: 0.9rem;
-      color: #dbeafe;
-      line-height: 1.45;
-    }
+    .society-name { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.03em; color: #fde68a; text-transform: uppercase; }
+    .society-reg { margin: 8px 0 4px; font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+    .society-address { margin: 0 auto; max-width: 760px; font-size: 0.9rem; color: #dbeafe; line-height: 1.45; }
 
-    /* Main Page Title & Sync Bar */
     .title-bar {
-      background: var(--card);
-      padding: 18px 22px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      background: var(--card); padding: 18px 22px; border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
     }
-    .title-bar h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--primary);
-    }
+    .title-bar h1 { margin: 0; font-size: 1.5rem; color: var(--primary); }
     .sync-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .live-dot {
-      display: inline-block; width: 9px; height: 9px; background: var(--green);
-      border-radius: 50%; margin-right: 5px; animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { opacity: 1; } 50% { opacity: 0.35; } 100% { opacity: 1; }
-    }
+    .live-dot { display: inline-block; width: 9px; height: 9px; background: var(--green); border-radius: 50%; margin-right: 5px; }
     .timestamp { font-size: 0.82rem; color: var(--muted); }
-    .btn {
-      background: var(--primary); color: #fff; border: none; padding: 8px 15px;
-      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-outline {
-      background: #fff; color: var(--text); border: 1px solid var(--border);
-      padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
-    }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
     .btn-outline.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* KPI Summary Cards */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi {
-      background: var(--card); padding: 18px; border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary);
-    }
+    .kpi { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--primary); }
     .kpi.green { border-left-color: var(--green); }
     .kpi.red { border-left-color: var(--red); }
     .kpi.amber { border-left-color: var(--amber); }
     .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
     .kpi-val { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
 
-    /* Cards & Chart */
-    .card {
-      background: var(--card); padding: 22px; border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
-    }
+    .card { background: var(--card); padding: 22px; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .card-title { margin: 0; font-size: 1.15rem; color: var(--primary-dark); }
     .chart-box { position: relative; height: 430px; width: 100%; }
 
-    /* Filters & Table */
     .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .search-input {
-      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.9rem; min-width: 240px;
-    }
+    .search-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; min-width: 240px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { padding: 13px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
@@ -136,37 +80,30 @@
     .Rejected { background: #fee2e2; color: #991b1b; }
     .Deferred, .Pending { background: #fef3c7; color: #92400e; }
 
-    /* Resolution Legend at Bottom */
     .legend-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-    .legend-item {
-      padding: 12px 14px; background: #f8fafc; border-left: 4px solid var(--primary);
-      border-radius: 8px; font-size: 0.92rem; line-height: 1.45;
-    }
+    .legend-item { padding: 12px 14px; background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 8px; font-size: 0.92rem; line-height: 1.45; }
     .legend-item strong { color: var(--primary); }
     #errorMsg { color: var(--red); font-weight: 600; display: none; padding: 12px; background: #fee2e2; border-radius: 8px; margin-bottom: 16px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Centered Highlighted Society Header -->
     <div class="society-banner">
       <h2 class="society-name">SENSORIUM PRISMA CO-OPERATIVE HOUSING SOCIETY LTD</h2>
       <p class="society-reg">Registration No: PNA/MSI/HSG/(TC)/24309/2023-24</p>
       <p class="society-address">Registered Office: Prisma, Joyville Sensorium, Shapoorji Pallonji, Maan Road, Hinjewadi Phase-1, Pune 411057</p>
     </div>
 
-    <!-- Main Page Heading & Auto-Sync Status -->
     <div class="title-bar">
       <h1>Prisma SGM Vote result</h1>
       <div class="sync-controls">
         <span class="timestamp"><span class="live-dot"></span>Auto-syncs every 60s • <span id="lastUpdated">Loading...</span></span>
-        <button class="btn" onclick="loadData()">↻ Refresh Now</button>
+        <button class="btn" onclick="loadData()">Refresh Now</button>
       </div>
     </div>
 
     <div id="errorMsg"></div>
 
-    <!-- Summary Scorecards -->
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">Total Ballots Cast</div>
@@ -186,7 +123,6 @@
       </div>
     </div>
 
-    <!-- Dynamic Bar Chart -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Resolution-Wise Vote Chart</h2>
@@ -200,7 +136,6 @@
       </div>
     </div>
 
-    <!-- Interactive Filterable Results Table -->
     <div class="card">
       <div class="controls">
         <div class="filter-group" id="statusFilters">
@@ -229,7 +164,6 @@
       </div>
     </div>
 
-    <!-- Resolution Legend at Bottom of Page -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Resolution Legend</h2>
@@ -238,8 +172,16 @@
         <li class="legend-item"><strong>Resolution 1:-</strong> installation of motion sensor lights in every floor lobby</li>
         <li class="legend-item"><strong>Resolution 2:-</strong> tenant move-in / move-out charges</li>
         <li class="legend-item"><strong>Resolution 3:-</strong> collection of residents' personal information, such as their areas of expertise, so that residents can help the society and fellow residents in case of an emergency or need.</li>
-// PASTE YOUR PUBLISHED GOOGLE SHEET CSV URL BELOW:
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR6RnwydKR47J4M_ehmWA77vETXeD96pUl3r6Q7dyvKoIVbru5TDz8S75KMjQbXHiyo8YIuaxf3_gvy/pub?gid=1685911035&single=true&output=csv';
+        <li class="legend-item"><strong>Resolution 4:-</strong> authority of the Committee to disapprove any vendor (e.g., milkman, internet service providers, etc.) who does not comply with society regulations or misbehaves with security personnel.</li>
+        <li class="legend-item"><strong>Resolution 5:</strong> penalty charges for damage to society property during shifting or personal work.</li>
+        <li class="legend-item"><strong>Resolution 6:</strong> penalty for misuse of the refuge area, common stairs and fire exit stairs after two follow-ups/warnings.</li>
+        <li class="legend-item"><strong>Resolution 7:</strong> installation of gate automation and its expenses.</li>
+        <li class="legend-item"><strong>Resolution 8:</strong> non-occupancy charges.</li>
+        <li class="legend-item"><strong>Resolution 9:</strong> clarification on the authority, roles and responsibilities of the Committee, including in cases of physical violence or misbehavior.</li>
+        <li class="legend-item"><strong>Resolution 10:</strong> Penalty will be applied for parking by residents in Vendor parking besides reception.</li>
+
+      // PASTE YOUR PUBLISHED GOOGLE SHEET CSV URL INSIDE THE SINGLE QUOTES BELOW:
+const CSV_URL = 'PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE';
 const FULL_RESOLUTIONS = [
 "Resolution 1: installation of motion sensor lights in every floor lobby",
 "Resolution 2: tenant move-in / move-out charges",
@@ -260,7 +202,7 @@ function parseCSV(text) {
 const rows = [];
 let row = [], cell = '', inQuotes = false;
 for (let i = 0; i < text.length; i++) {
-const c = text[i];
+const c = text.charAt(i);
 if (c === '"') { inQuotes = !inQuotes; }
 else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
 else if ((c === '\n' || c === '\r') && !inQuotes) {
@@ -271,32 +213,38 @@ if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
 return rows;
 }
 function loadData() {
+if (CSV_URL.indexOf('PASTE_YOUR') !== -1) {
+const errBox = document.getElementById('errorMsg');
+errBox.textContent = 'Setup Required: Replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE in index.html with your published Google Sheet CSV link.';
+errBox.style.display = 'block';
+return;
+}
 document.getElementById('lastUpdated').textContent = 'Syncing...';
-const fetchUrl = CSV_URL + (CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+const separator = CSV_URL.indexOf('?') !== -1 ? '&' : '?';
+const fetchUrl = CSV_URL + separator + 't=' + Date.now();
 fetch(fetchUrl)
-.then(res => {
+.then(function(res) {
 if (!res.ok) throw new Error('Unable to load Google Sheet CSV. Ensure "Results Summary" is Published to Web as CSV.');
 return res.text();
 })
-.then(csvText => {
+.then(function(csvText) {
 document.getElementById('errorMsg').style.display = 'none';
 const raw = parseCSV(csvText).slice(1);
 parsedRows = raw
-.filter(cols => cols && cols.length >= 9 && cols.at(0))
-.map((cols, idx) => {
-const [resName, app, rej, abs, tot, appP, rejP, absP, status] = cols;
+.filter(function(cols) { return cols && cols.length >= 9 && cols[0]; })
+.map(function(cols, idx) {
 return {
 index: idx + 1,
-name: resName,
-fullText: FULL_RESOLUTIONS.at(idx) || resName,
-approve: parseInt(app) || 0,
-reject: parseInt(rej) || 0,
-abstain: parseInt(abs) || 0,
-total: parseInt(tot) || 0,
-approvePct: parseFloat(appP) || 0,
-rejectPct: parseFloat(rejP) || 0,
-abstainPct: parseFloat(absP) || 0,
-status: status || 'Pending'
+name: cols[0],
+fullText: FULL_RESOLUTIONS[idx] || cols[0],
+approve: parseInt(cols[1], 10) || 0,
+reject: parseInt(cols[2], 10) || 0,
+abstain: parseInt(cols[3], 10) || 0,
+total: parseInt(cols[4], 10) || 0,
+approvePct: parseFloat(cols[5]) || 0,
+rejectPct: parseFloat(cols[6]) || 0,
+abstainPct: parseFloat(cols[7]) || 0,
+status: cols[8] || 'Pending'
 };
 });
 updateKPIs();
@@ -304,7 +252,7 @@ renderChart();
 renderTable();
 document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date().toLocaleTimeString();
 })
-.catch(err => {
+.catch(function(err) {
 const errBox = document.getElementById('errorMsg');
 errBox.textContent = 'Error: ' + err.message;
 errBox.style.display = 'block';
@@ -312,7 +260,7 @@ errBox.style.display = 'block';
 }
 function updateKPIs() {
 let maxVotes = 0, app = 0, rej = 0, def = 0;
-parsedRows.forEach(r => {
+parsedRows.forEach(function(r) {
 if (r.total > maxVotes) maxVotes = r.total;
 if (r.status === 'Approved') app++;
 else if (r.status === 'Rejected') rej++;
@@ -330,11 +278,11 @@ document.getElementById('btnCount').classList.toggle('active', mode === 'count')
 renderChart();
 }
 function renderChart() {
-const labels = parsedRows.map(r => 'Resolution ' + r.index);
+const labels = parsedRows.map(function(r) { return 'Resolution ' + r.index; });
 const isPct = chartMode === 'pct';
-const dataApprove = parsedRows.map(r => isPct ? r.approvePct : r.approve);
-const dataReject = parsedRows.map(r => isPct ? r.rejectPct : r.reject);
-const dataAbstain = parsedRows.map(r => isPct ? r.abstainPct : r.abstain);
+const dataApprove = parsedRows.map(function(r) { return isPct ? r.approvePct : r.approve; });
+const dataReject = parsedRows.map(function(r) { return isPct ? r.rejectPct : r.reject; });
+const dataAbstain = parsedRows.map(function(r) { return isPct ? r.abstainPct : r.abstain; });
 if (chartInstance) chartInstance.destroy();
 chartInstance = new Chart(document.getElementById('voteChart'), {
 type: 'bar',
@@ -353,15 +301,15 @@ maintainAspectRatio: false,
 plugins: {
 tooltip: {
 callbacks: {
-title: (items) => {
-const idx = items.at(0).dataIndex;
-return parsedRows.at(idx).fullText;
+title: function(items) {
+const idx = items[0].dataIndex;
+return parsedRows[idx].fullText;
 },
-label: (ctx) => {
-const r = parsedRows.at(ctx.dataIndex);
-if (ctx.dataset.label === 'Approve') return  Approve: ${r.approve} votes (${r.approvePct}%);
-if (ctx.dataset.label === 'Reject') return  Reject: ${r.reject} votes (${r.rejectPct}%);
-return  Abstain: ${r.abstain} votes (${r.abstainPct}%);
+label: function(ctx) {
+const r = parsedRows[ctx.dataIndex];
+if (ctx.dataset.label === 'Approve') return ' Approve: ' + r.approve + ' votes (' + r.approvePct + '%)';
+if (ctx.dataset.label === 'Reject') return ' Reject: ' + r.reject + ' votes (' + r.rejectPct + '%)';
+return ' Abstain: ' + r.abstain + ' votes (' + r.abstainPct + '%)';
 }
 }
 }
@@ -375,7 +323,7 @@ y: { stacked: true }
 }
 function filterStatus(status, btn) {
 currentStatusFilter = status;
-document.querySelectorAll('#statusFilters .btn-outline').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('#statusFilters .btn-outline').forEach(function(b) { b.classList.remove('active'); });
 btn.classList.add('active');
 renderTable();
 }
@@ -384,18 +332,31 @@ const query = document.getElementById('searchBox').value.toLowerCase();
 const tbody = document.getElementById('tableBody');
 tbody.innerHTML = '';
 parsedRows
-.filter(r => {
-const matchesSearch = r.name.toLowerCase().includes(query) || r.fullText.toLowerCase().includes(query);
+.filter(function(r) {
+const matchesSearch = r.name.toLowerCase().indexOf(query) !== -1 || r.fullText.toLowerCase().indexOf(query) !== -1;
 const matchesStatus = currentStatusFilter === 'ALL'
 || (currentStatusFilter === 'Deferred' && (r.status === 'Deferred' || r.status === 'Pending'))
 || r.status === currentStatusFilter;
 return matchesSearch && matchesStatus;
 })
-.forEach(r => {
-tbody.innerHTML += `
-\({r.approve}</strong> <span style="color:#64748b">(\){r.approvePct}%)\({r.reject}</strong> <span style="color:#64748b">(\){r.rejectPct}%)\({r.abstain}</strong> <span style="color:#64748b">(\){r.abstainPct}%)${r.total}${r.status}`;
+.forEach(function(r) {
+tbody.innerHTML +=
+'' +
+'' +
+'' + r.name + '' +
+'' +
+'' +
+'' +
+'' +
+'' +
+'' +
+'' + r.approve + ' (' + r.approvePct + '%)' +
+'' + r.reject + ' (' + r.rejectPct + '%)' +
+'' + r.abstain + ' (' + r.abstainPct + '%)' +
+'' + r.total + '' +
+'' + r.status + '' +
+'';
 });
 }
-// Initial load + automatic refresh every 60 seconds
 loadData();
 setInterval(loadData, 60000);
