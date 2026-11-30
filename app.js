@@ -47,29 +47,47 @@ function parseCSV(text) {
   return rows;
 }
 
+function showError(msg) {
+  const errBox = document.getElementById('errorMsg');
+  errBox.textContent = msg;
+  errBox.style.display = 'block';
+  document.getElementById('lastUpdated').textContent = 'Sync failed';
+}
+
 function loadData() {
   const errBox = document.getElementById('errorMsg');
-  if (CSV_URL.indexOf('PASTE_YOUR') !== -1 || CSV_URL.trim() === '') {
-    errBox.textContent = 'Setup Required: Open app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.';
-    errBox.style.display = 'block';
+  const cleanUrl = CSV_URL.trim();
+
+  if (cleanUrl.indexOf('PASTE_YOUR') !== -1 || cleanUrl === '') {
+    showError('Setup Required: Open app.js on GitHub and replace PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE with your Google Sheet CSV link.');
+    return;
+  }
+
+  if (cleanUrl.indexOf('/edit') !== -1) {
+    showError('Wrong Link Type: You pasted the Google Sheet edit link. Go to File > Share > Publish to web > select "Results Summary" and "Comma-separated values (.csv)", and paste that link into app.js.');
     return;
   }
 
   document.getElementById('lastUpdated').textContent = 'Syncing...';
-  const separator = CSV_URL.indexOf('?') !== -1 ? '&' : '?';
-  const fetchUrl = CSV_URL.trim() + separator + 't=' + Date.now();
+  const separator = cleanUrl.indexOf('?') !== -1 ? '&' : '?';
+  const fetchUrl = cleanUrl + separator + 't=' + Date.now();
 
   fetch(fetchUrl)
     .then(function(res) {
-      if (!res.ok) throw new Error('Unable to fetch CSV. Make sure "Results Summary" is Published to Web as CSV.');
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status + ' - Make sure "Results Summary" is Published to Web as CSV.');
+      }
       return res.text();
     })
     .then(function(csvText) {
-      errBox.style.display = 'none';
+      if (csvText.trim().indexOf('<!DOCTYPE html>') === 0 || csvText.trim().indexOf('<html') === 0) {
+        throw new Error('Google returned a login webpage instead of CSV data. Make sure you used File > Share > Publish to web > CSV.');
+      }
+
       const raw = parseCSV(csvText).slice(1);
       parsedRows = raw
         .filter(function(cols) {
-          return cols && cols.length >= 9 && cols[0] !== '';
+          return cols && cols.length >= 9 && cols[0] && cols[0].trim() !== '';
         })
         .map(function(cols, idx) {
           return {
@@ -83,18 +101,22 @@ function loadData() {
             approvePct: parseFloat(String(cols[5]).replace('%', '')) || 0,
             rejectPct: parseFloat(String(cols[6]).replace('%', '')) || 0,
             abstainPct: parseFloat(String(cols[7]).replace('%', '')) || 0,
-            status: cols[8] || 'Pending'
+            status: (cols[8] || 'Pending').trim()
           };
         });
 
+      if (parsedRows.length === 0) {
+        throw new Error('Connected to CSV, but 0 resolution rows were found. Check that "Results Summary" has 9 columns (A to I) starting on Row 2.');
+      }
+
+      errBox.style.display = 'none';
       updateKPIs();
       renderChart();
       renderTable();
       document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date().toLocaleTimeString();
     })
     .catch(function(err) {
-      errBox.textContent = 'Error loading data: ' + err.message;
-      errBox.style.display = 'block';
+      showError('Error loading data: ' + err.message);
     });
 }
 
@@ -147,11 +169,13 @@ function renderChart() {
         tooltip: {
           callbacks: {
             title: function(items) {
+              if (!items || !items.length) return '';
               const idx = items[0].dataIndex;
-              return parsedRows[idx].fullText;
+              return parsedRows[idx] ? parsedRows[idx].fullText : '';
             },
             label: function(ctx) {
               const r = parsedRows[ctx.dataIndex];
+              if (!r) return '';
               if (ctx.dataset.label === 'Approve') return ' Approve: ' + r.approve + ' votes (' + r.approvePct + '%)';
               if (ctx.dataset.label === 'Reject') return ' Reject: ' + r.reject + ' votes (' + r.rejectPct + '%)';
               return ' Abstain: ' + r.abstain + ' votes (' + r.abstainPct + '%)';
